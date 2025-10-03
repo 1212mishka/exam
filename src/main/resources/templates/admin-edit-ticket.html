@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать тикет</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #1e7e34;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<h1>Редактировать тикет</h1>
+<form th:action="@{'/admin/tickets/edit/' + ${ticket.id}}" th:object="${ticket}" method="post" enctype="multipart/form-data">
+    <label>Описание:</label>
+    <input type="text" th:field="*{description}" placeholder="Введите описание" required />
+
+    <label>Категория:</label>
+    <input type="text" th:field="*{category}" placeholder="Введите категорию" required />
+
+    <label>Цена:</label>
+    <input type="number" th:field="*{price}" step="0.01" placeholder="Введите цену" required />
+
+    <label>Новая фотография (оставьте пустым, чтобы не менять):</label>
+    <input type="file" name="file" />
+    <label>Количество:</label>
+    <input type="number" th:field="*{quantity}" step="0.01" placeholder="Введите колличество" required />
+    <button type="submit">Сохранить</button>
+</form>
+<a href="/admin/tickets">Назад</a>
+</body>
+</html>
